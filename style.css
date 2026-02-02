@@ -2,4 +2,53 @@
     margin: 0;
     padding: 0;
     background-color: #F0F0DB;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+header {
+    font-weight: bolder;
+    font-size: 5rem;
+    margin-left: 30px;
+    letter-spacing: 0.5rem;
+    
+}
+
+.newBook-btn {
+    margin-top: 100px;
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+#newBookBtn {
+    border: 0.3px solid #ACBAC4;
+    border-radius: 15px;
+    background-color: #ACBAC4;
+    height: 100px;
+    width: 400px;
+    font-weight: bold;
+    font-size: 3rem;
+    cursor: pointer;
+
+}
+
+#newBookBtn:hover {
+    background-color: #acb6bd;
+    border-color: #acb6bd;
+}
+
+form{
+    width: 500px;
+    height: 500px;
+
+    border-radius: 15px;
+
+    background-color: #30364F ;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
 }
