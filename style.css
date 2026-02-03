@@ -38,7 +38,18 @@ header {
     border-color: #acb6bd;
 }
 
-form{
+#form-container {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 1000;
+}
+
+form {
     width: 500px;
     height: 500px;
 
@@ -47,8 +58,120 @@ form{
     background-color: #30364F ;
 
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-
-    z-index: 1000;
 }
+
+.form {
+    background-color:#30364F;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.form > label {
+    background-color: #30364F;
+
+    color: white;
+    font-weight: bold;
+    font-size: 1.3rem;
+
+    margin-bottom: 30px;
+
+}
+
+
+
+.form > input {
+    margin-bottom: 30px;
+
+    width: 300px;
+    height: 30px;
+
+    border-radius: 15px;
+
+    border: 1px solid black;
+    background-color: #d4d6df;
+}
+
+
+.form > button {
+    margin-top: 40px;
+    border: 0.3px solid #d4d6df;
+    border-radius: 15px;
+    background-color: #d4d6df;
+    height: 50px;
+    width: 250px;
+    font-weight: bold;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: black;
+}
+
+.form > button:hover {
+    background-color: #e8eaf3;
+    border: none;
+}
+
+#title {
+    margin-left: 20px;
+}
+
+#pages {
+    margin-left: 10px;
+}
+
+#library {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    gap: 30px;
+
+    margin-top: 100px;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.book-info {
+    height: 200px;
+    width: 200px;
+
+    background-color: #e8eaf3;
+    border-radius: 15px;
+
+    display: flex;
+    flex-direction: column;
+    justify-self: center;
+    align-items: center;
+    gap: 20px;
+
+    padding: 20px;
+    box-shadow: 1px 1px 1px 1px #c5c5c7;
+
+}
+
+.book-info > p {
+    font-weight: bold;
+    font-size: 1.3rem;
+    background-color: #e8eaf3;
+}
+
+.book-info > button {
+    border: 0.3px solid #ACBAC4;
+    border-radius: 15px;
+    background-color: #ACBAC4;
+    height: 100px;
+    width: 100px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+}
+

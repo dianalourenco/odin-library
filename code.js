@@ -1,15 +1,18 @@
 const newBookBtn = document.getElementById("newBookBtn");
 const formContainer = document.getElementById("form-container");
 const form = document.querySelector("form");
+const library = document.getElementById("library");
 
 
 /* Press New Book --> show form */
 newBookBtn.addEventListener("click", () => {
     if (formContainer.style.display === "none") {
         formContainer.style.display = "block";
+        newBookBtn.style.display = "none";
+        library.style.display = "none";
     } else {
         formContainer.style.display = "none";
-    }
+    }        
 })
 
 const myLibrary = [];
@@ -33,7 +36,6 @@ function addBookToLibrary(title, author, pages, isRead) {
 
 /* Add a div displaying book  */
 function displayBook(arr) {
-    const library = document.getElementById("library");
     library.innerHTML = "";
 
     for (let i = 0; i < arr.length; i++) {
@@ -43,11 +45,11 @@ function displayBook(arr) {
         div.className = "book-info";
 
         const titleText = document.createElement("p");
-        titleText.textContent =   `Title ${book.title}`;
+        titleText.textContent =   `Title: ${book.title}`;
         div.appendChild(titleText);
 
         const authorText = document.createElement("p");
-        authorText.textContent = `Author ${book.author}`;
+        authorText.textContent = `Author: ${book.author}`;
         div.append(authorText);
 
         library.appendChild(div)
@@ -57,10 +59,11 @@ function displayBook(arr) {
         removeBtn.className = "remove-btn";
         div.append(removeBtn);
 
-        removeBtn.addEventListener("click" ,() => {
-            div.parentNode.removeChild(div);
-    })
-
+        removeBtn.addEventListener("click", () => {
+            const index = myLibrary.findIndex(b => b.id === book.id);
+            myLibrary.splice(index, 1);
+            displayBook(myLibrary);
+        });
 
         const readButton = document.createElement("button");
         readButton.textContent = book.isRead ? "Mark as Unread" : "Mark as Read";
@@ -93,5 +96,7 @@ form.addEventListener("submit", function(event) {
 
     form.reset();
     formContainer.style.display = "none";
+    newBookBtn.style.display = "block";
+    library.style.display = "flex";
 
 })
